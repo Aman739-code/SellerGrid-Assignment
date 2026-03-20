@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Review Insights Dashboard</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    background: #f5f7fb;
+    color: #1f2937;
+}
+
+.container {
+    padding: 20px;
+}
+
+.header {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+/* Card */
+.card {
+    background: #fff;
+    padding: 18px;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.card h3 {
+    margin: 0 0 12px;
+    font-size: 16px;
+}
+
+/* Rating */
+.rating {
+    font-size: 32px;
+    font-weight: 600;
+}
+
+.subtext {
+    font-size: 13px;
+    color: #6b7280;
+}
+
+/* Sentiment Bars */
+.bar {
+    height: 10px;
+    border-radius: 6px;
+    margin: 6px 0;
+}
+
+.positive { background: #22c55e; }
+.neutral { background: #facc15; }
+.negative { background: #ef4444; }
+
+/* Platform Pills */
+.platforms {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.pill {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    background: #eef2ff;
+}
+
+/* Sentiment Tags */
+.tag {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.tag.positive { background: #dcfce7; color: #166534; }
+.tag.neutral { background: #fef9c3; color: #854d0e; }
+.tag.negative { background: #fee2e2; color: #991b1b; }
+
+/* Review List */
+.review {
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.review:last-child {
+    border-bottom: none;
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.review-text {
+    font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .header {
+        font-size: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">Review Insights Dashboard</div>
+
+<div class="grid">
+
+    <!-- Average Rating -->
+    <div class="card">
+        <h3>Average Rating</h3>
+        <div class="rating">4.2 ⭐</div>
+        <div class="subtext">Based on 12,450 reviews</div>
+    </div>
+
+    <!-- Sentiment Breakdown -->
+    <div class="card">
+        <h3>Sentiment Breakdown</h3>
+        <div>Positive (68%)</div>
+        <div class="bar positive" style="width:68%"></div>
+
+        <div>Neutral (18%)</div>
+        <div class="bar neutral" style="width:18%"></div>
+
+        <div>Negative (14%)</div>
+        <div class="bar negative" style="width:14%"></div>
+    </div>
+
+    <!-- Platforms -->
+    <div class="card">
+        <h3>Platforms</h3>
+        <div class="platforms">
+            <div class="pill">Amazon (6,200)</div>
+            <div class="pill">Shopify (3,100)</div>
+            <div class="pill">Flipkart (2,050)</div>
+            <div class="pill">Website (1,100)</div>
+        </div>
+    </div>
+
+    <!-- Urgent Issues -->
+    <div class="card">
+        <h3>⚠️ Urgent Negative Reviews</h3>
+
+        <div class="review">
+            <div class="review-header">
+                <span>Amazon • 1⭐</span>
+                <span class="tag negative">Negative</span>
+            </div>
+            <div class="review-text">
+                Received damaged product twice. Support not responding.
+            </div>
+        </div>
+
+        <div class="review">
+            <div class="review-header">
+                <span>Shopify • 2⭐</span>
+                <span class="tag negative">Negative</span>
+            </div>
+            <div class="review-text">
+                Delivery delayed by 10 days. No updates provided.
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Recent Reviews -->
+    <div class="card" style="grid-column: span 2;">
+        <h3>Recent Reviews</h3>
+
+        <div class="review">
+            <div class="review-header">
+                <span>Flipkart • 5⭐</span>
+                <span class="tag positive">Positive</span>
+            </div>
+            <div class="review-text">
+                Excellent quality! Packaging was premium.
+            </div>
+        </div>
+
+        <div class="review">
+            <div class="review-header">
+                <span>Amazon • 3⭐</span>
+                <span class="tag neutral">Neutral</span>
+            </div>
+            <div class="review-text">
+                Product is okay but expected better build quality.
+            </div>
+        </div>
+
+        <div class="review">
+            <div class="review-header">
+                <span>Shopify • 4⭐</span>
+                <span class="tag positive">Positive</span>
+            </div>
+            <div class="review-text">
+                Fast delivery and good support experience.
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+</body>
+</html>
